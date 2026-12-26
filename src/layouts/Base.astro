@@ -4,6 +4,7 @@ import fontWoff2 from "../assets/fonts/archivo-subset.woff2?url";
 import italicWoff2 from "../assets/fonts/archivo-italic-subset.woff2?url";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import Journey from "../components/Journey.astro";
 import { SITE, type NavId } from "../data/site";
 
 interface Props {
@@ -94,6 +95,8 @@ const fontFaces = `
       // Theme no-flash: apply the stored choice before first paint. Also maps
       // the values earlier versions of the site wrote, so a returning visitor
       // keeps a dark or light pick instead of silently falling back to the OS.
+      // Runs again when a page rendered ahead of time, or kept by the
+      // back/forward cache, is shown: the choice may have changed since.
       (() => {
         const legacy = {
           "kelset-dark": "dark",
@@ -101,13 +104,18 @@ const fontFaces = `
           "kelset-light": "light",
           "catppuccin-latte": "light",
         };
-        try {
-          const raw = localStorage.getItem("theme");
-          const t = legacy[raw] || raw;
-          if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
-        } catch {}
+        const apply = () => {
+          try {
+            const raw = localStorage.getItem("theme");
+            const t = legacy[raw] || raw;
+            if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+          } catch {}
+        };
+        apply();
+        addEventListener("pagereveal", apply);
       })();
     </script>
+    <Journey />
 
     {schema.map((block) => <script type="application/ld+json" set:html={JSON.stringify(block)} />)}
   </head>

@@ -928,34 +928,117 @@ a:hover > .arrow,
 
 /* ---------- motion ---------- */
 
-/* Moving between pages moves you along the line: the old page leaves to the
-   left, the next arrives from the right. The header and footer signs are
-   named separately, so they stay where they are. */
+/* Moving between pages moves you along the line. The page slides the way you
+   are going (--way, set from the type Journey.astro adds: onward or back), the
+   header and footer signs stay put, and the marker on the header's line runs
+   to the new stop. A row opens into its article (`slab`), and a quest card
+   into its entry; both are named by Journey.astro only for that trip. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
 
+  :root {
+    --way: 1;
+  }
+
+  :root:active-view-transition-type(back) {
+    --way: -1;
+  }
+
   ::view-transition-old(root) {
-    animation: 170ms var(--ease) both depart;
+    animation: 90ms ease-in both depart;
   }
 
   ::view-transition-new(root) {
-    animation: 280ms var(--ease) both arrive;
+    animation: 340ms var(--ease) 80ms both arrive;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 380ms;
+    animation-timing-function: var(--ease);
+  }
+
+  ::view-transition-group(here) {
+    animation-duration: 460ms;
+  }
+
+  /* what opens into something bigger: the old picture goes at once and the new
+     one is there from the start, at its real size, uncovered by the box as it
+     grows. Nothing stretches, and two sets of words are never on screen. */
+  ::view-transition-group(slab),
+  ::view-transition-group(agents-party),
+  ::view-transition-group(debug-mind) {
+    overflow: clip;
+    animation-duration: 420ms;
+  }
+
+  ::view-transition-old(slab),
+  ::view-transition-new(slab),
+  ::view-transition-old(agents-party),
+  ::view-transition-new(agents-party),
+  ::view-transition-old(debug-mind),
+  ::view-transition-new(debug-mind) {
+    block-size: 100%;
+    object-fit: none;
+    object-position: 0 0;
+    mix-blend-mode: normal;
+    animation: none;
+  }
+
+  /* arriving or leaving with nothing to open from or into: go with the page */
+  ::view-transition-old(slab):only-child {
+    animation: 90ms ease-in both depart;
+  }
+
+  ::view-transition-new(slab):only-child {
+    animation: 340ms var(--ease) 80ms both arrive;
+  }
+
+  /* closing: a row has no background to cover the slab with, so the slab shrinks
+     to the row first, then clears, then the row's own words come up */
+  :root:active-view-transition-type(back)::view-transition-old(slab) {
+    animation: 120ms ease-out 180ms both clear;
+  }
+
+  :root:active-view-transition-type(back)::view-transition-new(slab) {
+    animation: 180ms ease-out 240ms both lights;
+  }
+
+  /* day to night: the lights change, nothing moves */
+  :root:active-view-transition-type(lights)::view-transition-old(root),
+  :root:active-view-transition-type(lights)::view-transition-new(root) {
+    animation-name: none;
+  }
+
+  :root:active-view-transition-type(lights)::view-transition-new(root) {
+    animation: 260ms ease both lights;
+  }
+}
+
+@keyframes clear {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lights {
+  from {
+    opacity: 0;
   }
 }
 
 @keyframes depart {
   to {
     opacity: 0;
-    transform: translateX(-22px);
+    transform: translateX(calc(var(--way, 1) * -28px));
   }
 }
 
 @keyframes arrive {
   from {
     opacity: 0;
-    transform: translateX(22px);
+    transform: translateX(calc(var(--way, 1) * 28px));
   }
 }
 

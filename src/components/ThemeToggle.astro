@@ -88,14 +88,25 @@
 
     btn.addEventListener("click", () => {
       const next = current() === "dark" ? "light" : "dark";
-      root.dataset.theme = next;
+      const flip = () => {
+        root.dataset.theme = next;
+        paint();
+      };
       try {
         localStorage.setItem("theme", next);
       } catch {
         /* private mode: the choice just doesn't outlive the page */
       }
-      paint();
+      // fade between the two where the browser can; global.css holds the page
+      // still for a transition of this type
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (still || !("ViewTransitionTypeSet" in window)) return flip();
+      document.startViewTransition({ update: flip, types: ["lights"] });
     });
+
+    // shown from the prerender or back/forward cache: the choice may be newer
+    // than this page (Base.astro has just re-applied it)
+    window.addEventListener("pagereveal", paint);
 
     system.addEventListener("change", paint);
     paint();

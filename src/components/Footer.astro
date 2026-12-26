@@ -80,6 +80,28 @@ const year = new Date().getFullYear();
     );
   }
 
+  /* the hero's five lines arrive: they reach the buffer as the sign comes up */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .tracks {
+        transform-origin: 0 50%;
+        /* longhands: see the note in NetworkMap.astro */
+        animation-name: arrive-at-buffer;
+        animation-duration: 1s;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 24%;
+      }
+    }
+  }
+
+  @keyframes arrive-at-buffer {
+    from {
+      transform: scaleX(0.35);
+    }
+  }
+
   .buffer {
     inline-size: 10px;
     block-size: 68px;

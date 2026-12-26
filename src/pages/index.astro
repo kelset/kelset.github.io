@@ -59,17 +59,19 @@ const websiteSchema = {
 
     <div class="now">
       <div class="plaque">
-        <p class="lines">
-          {
-            NOW.lines.map((l) => (
-              <span class={`bullet ${lineClass(l)}`} title={`${lineOf(l)?.name} line`}>
-                {lineOf(l)?.n}
-              </span>
-            ))
-          }
-        </p>
         <p class="org">{NOW.org}</p>
         <p class="role">{NOW.role}</p>
+        {/* the lines that call here, running through and off the edge */}
+        <ul class="lines">
+          {
+            NOW.lines.map((l) => (
+              <li class={lineClass(l)}>
+                <span class="bullet">{lineOf(l)?.n}</span>
+                {lineOf(l)?.name}
+              </li>
+            ))
+          }
+        </ul>
       </div>
 
       <div class="about-now ln-agentic">
@@ -142,7 +144,11 @@ const websiteSchema = {
     <div class="quests">
       {
         PROJECTS.map((p) => (
-          <a class={`quest ${lineClass(p.hue)}`} href={`/side-quests/#${p.id}`}>
+          <a
+            class={`quest ${lineClass(p.hue)}`}
+            href={`/side-quests/#${p.id}`}
+            data-quest={p.id}
+          >
             <span class="q-top">
               <span class="bullet">{lineOf(p.hue)?.n}</span>
               <span class="q-kind eyebrow">{p.kind}</span>
@@ -175,12 +181,34 @@ const websiteSchema = {
     display: flex;
     flex-direction: column;
     gap: 6px;
+    overflow: clip;
   }
 
   .plaque .lines {
-    display: flex;
+    list-style: none;
+    padding: 0;
+    margin-block-start: 22px;
+    display: grid;
     gap: 6px;
-    margin-block-end: 14px;
+  }
+
+  .plaque .lines li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: var(--fs-meta);
+    font-stretch: 90%;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  /* past the padding, so the track leaves through the edge of the sign */
+  .plaque .lines li::after {
+    content: "";
+    flex: 1;
+    block-size: 8px;
+    margin-inline-end: -40px;
+    background: var(--l);
   }
 
   .plaque .bullet {

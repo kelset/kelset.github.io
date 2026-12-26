@@ -1,0 +1,77 @@
+---
+/* Moving between pages, as movement along the line.
+
+   The browser does the work (cross-document view transitions, in global.css).
+   What CSS cannot know is which way you are going, or which row you clicked,
+   so this adds two things before the first paint of the next page:
+
+   - a direction: `back` when the new page is earlier on the header's line, or
+     one level up from an article;
+   - a shared name for the thing you clicked and the thing it becomes: a row
+     in a list and the slab of its article, a quest card and its full entry.
+
+   Inline and in the head, because `pagereveal` fires before anything deferred
+   would run. A browser without any of this gets an ordinary navigation. */
+import { NAV } from "../data/site";
+
+const stops = NAV.map((n) => n.href);
+
+/* The next page is rendered while the pointer is still on its link, so there
+   is something to move to at once. Same-origin only, and data, not script. */
+const rules = {
+  prerender: [
+    {
+      where: {
+        and: [
+          { href_matches: "/*" },
+          { not: { href_matches: ["/*.xml", "/*.txt", "/*.png", "/lab/*"] } },
+        ],
+      },
+      eagerness: "moderate",
+    },
+  ],
+};
+---
+
+<script is:inline define:vars={{ stops }}>
+  (() => {
+    const path = (url) => new URL(url).pathname;
+    const isPost = (p) => p.startsWith("/blog/") && p !== "/blog/";
+    // where a page sits on the header's line; articles belong to Writing
+    const stop = (p) => stops.findIndex((s) => (s === "/" ? p === "/" : p.startsWith(s)));
+
+    const tag = (transition, here, there) => {
+      const named = [];
+      const name = (el, value) => {
+        if (!el) return;
+        el.style.viewTransitionName = value;
+        named.push(el);
+      };
+      if (isPost(there) && !isPost(here)) {
+        name(document.querySelector(`.tt-title[href="${there}"]`)?.closest(".tt-row"), "slab");
+      }
+      if ([here, there].sort().join() === "/,/side-quests/") {
+        document.querySelectorAll("[data-quest]").forEach((el) => name(el, el.dataset.quest));
+      }
+      // the page may come back from the back/forward cache: leave no names on it
+      const clear = () => named.forEach((el) => (el.style.viewTransitionName = ""));
+      transition.finished.then(clear, clear);
+    };
+
+    addEventListener("pageswap", (e) => {
+      const to = e.activation?.entry?.url;
+      if (e.viewTransition && to) tag(e.viewTransition, location.pathname, path(to));
+    });
+
+    addEventListener("pagereveal", (e) => {
+      const from = globalThis.navigation?.activation?.from?.url;
+      if (!e.viewTransition || !from) return;
+      const a = path(from);
+      const b = location.pathname;
+      const back = stop(b) < stop(a) || (stop(a) === stop(b) && isPost(a) && !isPost(b));
+      e.viewTransition.types?.add(back ? "back" : "onward");
+      tag(e.viewTransition, b, a);
+    });
+  })();
+</script>
+<script type="speculationrules" is:inline set:html={JSON.stringify(rules)} />

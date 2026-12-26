@@ -19,7 +19,7 @@ import { lineClass, lineOf } from "../../lib/labels";
     <div class="quests">
       {
         PROJECTS.map((p) => (
-          <article class={`quest ${lineClass(p.hue)}`} id={p.id}>
+          <article class={`quest ${lineClass(p.hue)}`} id={p.id} data-quest={p.id}>
             <p class="q-top">
               <span class="bullet">{lineOf(p.hue)?.n}</span>
               <span class="eyebrow">

@@ -87,6 +87,14 @@ function route(pts: Pt[]): string {
   return `${d} L${f(last[0])} ${f(last[1])}`;
 }
 
+/* Two lines on one track run side by side, TWIN either side of its centre, and
+   share one arrowhead, split down the middle. */
+const TWIN = 4.5;
+const halfHead = (ax: number, ay: number, side: -1 | 1) =>
+  `M${f(ax - 2)} ${f(ay)} L${f(ax - 2)} ${f(ay + side * 14)} L${f(ax + 18)} ${f(ay)}Z`;
+const halfHeadUp = (ax: number, ay: number, side: -1 | 1) =>
+  `M${f(ax)} ${f(ay + 2)} L${f(ax + side * 13)} ${f(ay + 2)} L${f(ax)} ${f(ay - 16)}Z`;
+
 const arrowAt = (ax: number, ay: number) =>
   `M${f(ax - 2)} ${f(ay - 9)} L${f(ax + 12)} ${f(ay)} L${f(ax - 2)} ${f(ay + 9)}Z`;
 
@@ -105,6 +113,7 @@ const trunk = roles.map((role, i) => {
     hue: gap ? "neutral" : role.hue,
     dashed: gap || !!role.aside,
     open: !next,
+    with: gap ? undefined : role.with,
   };
 });
 const roleById = new Map(roles.map((r) => [r.id, r]));
@@ -114,7 +123,9 @@ const laneY = (id: string) => Y0 + LAYOUT[id].y;
 const threads = THREADS.filter((t) => LAYOUT[t.id]).map((t) => {
   const lay = LAYOUT[t.id];
   const y = laneY(t.id);
-  const fromY = lay.from ? laneY(lay.from) : Y0;
+  /* off a shared track, a branch leaves from the near one */
+  const shared = !lay.from && trunk.find((s) => s.with && colOf(t.start) > colOf(s.role.start));
+  const fromY = lay.from ? laneY(lay.from) : shared ? Y0 + Math.sign(y - Y0) * TWIN : Y0;
   const sx = x(colOf(t.start));
   const rise = Math.abs(y - fromY);
   const pts: Pt[] = [
@@ -168,6 +179,10 @@ for (const t of THREADS) {
 }
 
 const current = roles[roles.length - 1];
+
+/* a big disc where lines meet or share the track, a small one for an aside */
+const radius = (role: Span) =>
+  role.aside ? 5.5 : interchanges.has(role.id) || role.with ? 10 : 7.5;
 
 /* ---- zones: one band per year that has an event, plus "now" ---- */
 const zones: { year: string; x1: number; x2: number; shade: boolean }[] = [];
@@ -251,7 +266,8 @@ const vtrunk = trunk.map((seg, i) => ({
 const vthreads = THREADS.filter((t) => LAYOUT[t.id]).map((t) => {
   const lay = LAYOUT[t.id];
   const lx = VX[t.id];
-  const px = lay.from ? VX[lay.from] : VX.trunk;
+  const shared = !lay.from && trunk.find((s) => s.with && colOf(t.start) > colOf(s.role.start));
+  const px = lay.from ? VX[lay.from] : VX.trunk - (shared ? TWIN : 0);
   /* a thread off the main line leaves from the job that shares its start
      date; a spur leaves its parent on its own row */
   const anchor = lay.from ? undefined : roles.find((r) => r.start === t.start);
@@ -358,6 +374,9 @@ const vthreads = THREADS.filter((t) => LAYOUT[t.id]).map((t) => {
       </g>
 
       <g class="ink">
+        {/* everything that is track, in one group, so it can be laid between the
+            stations: names and stops are there from first paint */}
+        <g class="lines">
         {/* threads first, so the main line's stations sit on top of the joins */}
         {
           threads.map(({ t, d, open, terminus, endX, y }) => (
@@ -371,15 +390,27 @@ const vthreads = THREADS.filter((t) => LAYOUT[t.id]).map((t) => {
         }
 
         {
-          trunk.map((s) => (
-            <g class={`ln-${s.hue}`} data-line={s.hue}>
-              <path
-                class:list={["track", { dashed: s.dashed }]}
-                d={`M${f(s.x1)} ${Y0}H${f(s.x2)}`}
-              />
-              {s.open && <path class="head" d={arrowAt(s.x2, Y0)} />}
-            </g>
-          ))
+          trunk.map((s) =>
+            s.with ? (
+              ([s.hue, s.with] as const).map((hue, i) => (
+                <g class={`ln-${hue}`} data-line={hue}>
+                  <path
+                    class="track twin"
+                    d={`M${f(s.x1)} ${Y0 + (i ? TWIN : -TWIN)}H${f(s.x2)}`}
+                  />
+                  {s.open && <path class="head twin" d={halfHead(s.x2, Y0, i ? 1 : -1)} />}
+                </g>
+              ))
+            ) : (
+              <g class={`ln-${s.hue}`} data-line={s.hue}>
+                <path
+                  class:list={["track", { dashed: s.dashed }]}
+                  d={`M${f(s.x1)} ${Y0}H${f(s.x2)}`}
+                />
+                {s.open && <path class="head" d={arrowAt(s.x2, Y0)} />}
+              </g>
+            ),
+          )
         }
 
         {/* name flags on the threads */}
@@ -404,6 +435,7 @@ const vthreads = THREADS.filter((t) => LAYOUT[t.id]).map((t) => {
             );
           })
         }
+        </g>
 
         {/* marks: single stations on a thread */}
         {
@@ -438,9 +470,12 @@ const vthreads = THREADS.filter((t) => LAYOUT[t.id]).map((t) => {
                 href={role.href}
                 tabindex={role.href ? "-1" : undefined}
                 data-line={role.hue}
+                style={`--at:${(sx / W).toFixed(3)}`}
               >
-                <title>{`${role.title} — ${lineName(role.hue)} line`}</title>
-                <circle cx={sx} cy={Y0} r={role.aside ? 5.5 : interchanges.has(role.id) ? 10 : 7.5} />
+                <title>
+                  {`${role.title} — ${lineName(role.hue)}${role.with ? ` and ${lineName(role.with)} lines` : " line"}`}
+                </title>
+                <circle cx={sx} cy={Y0} r={radius(role)} />
                 <text
                   x={tx}
                   y={ty}
@@ -460,6 +495,7 @@ const vthreads = THREADS.filter((t) => LAYOUT[t.id]).map((t) => {
   {/* the portrait map: phones only */}
   <svg class="map-v" viewBox={`0 0 ${VW} ${f(VH)}`} width={VW} height={f(VH)} aria-hidden="true">
     <g class="ink">
+      <g class="lines">
       {
         vthreads.map(({ t, d, open, terminus, lx, endY }) => (
           <g class={`ln-${t.hue}`} data-line={t.hue}>
@@ -472,16 +508,31 @@ const vthreads = THREADS.filter((t) => LAYOUT[t.id]).map((t) => {
       }
 
       {
-        vtrunk.map((seg) => (
-          <g class={`ln-${seg.hue}`} data-line={seg.hue}>
-            <path
-              class:list={["track", { dashed: seg.dashed }]}
-              d={`M${VX.trunk} ${f(seg.y1)}V${f(seg.y2)}`}
-            />
-            {seg.open && <path class="head" d={arrowUp(VX.trunk, seg.y2)} />}
-          </g>
-        ))
+        vtrunk.map((seg) =>
+          seg.with ? (
+            ([seg.hue, seg.with] as const).map((hue, i) => (
+              <g class={`ln-${hue}`} data-line={hue}>
+                <path
+                  class="track twin"
+                  d={`M${VX.trunk + (i ? TWIN : -TWIN)} ${f(seg.y1)}V${f(seg.y2)}`}
+                />
+                {seg.open && (
+                  <path class="head twin" d={halfHeadUp(VX.trunk, seg.y2, i ? 1 : -1)} />
+                )}
+              </g>
+            ))
+          ) : (
+            <g class={`ln-${seg.hue}`} data-line={seg.hue}>
+              <path
+                class:list={["track", { dashed: seg.dashed }]}
+                d={`M${VX.trunk} ${f(seg.y1)}V${f(seg.y2)}`}
+              />
+              {seg.open && <path class="head" d={arrowUp(VX.trunk, seg.y2)} />}
+            </g>
+          ),
+        )
       }
+      </g>
 
       <text class="vnow" x={V_LABEL} y={V_NOW + 2}>now</text>
 
@@ -507,7 +558,7 @@ const vthreads = THREADS.filter((t) => LAYOUT[t.id]).map((t) => {
                 <circle
                   cx={VX.trunk}
                   cy={f(row.y)}
-                  r={role.aside ? 5.5 : interchanges.has(role.id) ? 10 : 7.5}
+                  r={radius(role)}
                 />
                 <text class="vname" x={V_LABEL} y={f(row.y - 1)}>
                   {stationTitle(role)}
@@ -676,6 +727,15 @@ const vthreads = THREADS.filter((t) => LAYOUT[t.id]).map((t) => {
     stroke-dasharray: 1 10;
   }
 
+  .track.twin {
+    stroke-width: 8;
+    stroke-linecap: butt;
+  }
+
+  .head.twin {
+    stroke: none;
+  }
+
   /* keeps a line off whatever it passes, and gives yellow its day-time edge */
   .case {
     stroke: var(--map-bg);
@@ -815,6 +875,14 @@ const vthreads = THREADS.filter((t) => LAYOUT[t.id]).map((t) => {
   .net:has(.key[data-line="speaking"]:is(:hover, :focus-visible)) .ink [data-line]:not([data-line="speaking"]),
   .net:has(.key[data-line="mind"]:is(:hover, :focus-visible)) .ink [data-line]:not([data-line="mind"]),
   .net:has(.key[data-line="agentic"]:is(:hover, :focus-visible)) .ink [data-line]:not([data-line="agentic"]) {
+    opacity: 0.16;
+  }
+
+  /* a name flag on the map does the same for its own line */
+  .ink:has(.flag[data-line="oss"]:hover) [data-line]:not([data-line="oss"]),
+  .ink:has(.flag[data-line="speaking"]:hover) [data-line]:not([data-line="speaking"]),
+  .ink:has(.flag[data-line="mind"]:hover) [data-line]:not([data-line="mind"]),
+  .ink:has(.flag[data-line="agentic"]:hover) [data-line]:not([data-line="agentic"]) {
     opacity: 0.16;
   }
 
@@ -967,18 +1035,84 @@ const vthreads = THREADS.filter((t) => LAYOUT[t.id]).map((t) => {
     stroke-width: 3;
   }
 
-  /* ---- the lines draw themselves in, once, where the map fits whole ---- */
+  /* ---- the track is laid between the stations ----
+     Tied to the scroll where the browser can do that, so it happens while you
+     are looking at it: left to right on the landscape map, finished by the
+     time the whole map is on screen. Elsewhere it is a wipe on load. Names,
+     stops and the axis never move; only `.lines` is clipped. The timeline is
+     named because `.scroll` is a scroll container of its own, and a plain
+     view() would attach to that. Longhands on purpose: the minifier folds
+     `animation-timeline` into the `animation` shorthand, which browsers then
+     throw away, and the map quietly falls back to the timed wipe. */
+  .net {
+    view-timeline: --net block;
+  }
+
+  @keyframes lay {
+    from {
+      clip-path: inset(-20px 100% -20px -20px);
+    }
+    to {
+      clip-path: inset(-20px);
+    }
+  }
+
+  @keyframes lay-down {
+    from {
+      clip-path: inset(-20px -20px 100% -20px);
+    }
+    to {
+      clip-path: inset(-20px);
+    }
+  }
+
+  /* a stop opens as the track reaches it */
+  @keyframes open {
+    from {
+      transform: scale(0.6);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
   @media (min-width: 1280px) and (prefers-reduced-motion: no-preference) {
-    .ink {
-      animation: draw 1.5s var(--ease) both;
+    .map .lines {
+      animation: lay 1.5s var(--ease) both;
     }
 
-    @keyframes draw {
-      from {
-        clip-path: inset(0 100% 0 0);
+    @supports (animation-timeline: view()) {
+      .map .lines {
+        animation-timing-function: linear;
+        animation-duration: 1s;
+        animation-timeline: --net;
+        animation-range: cover 4% cover 40%;
       }
-      to {
-        clip-path: inset(0 0 0 0);
+
+      .map .station circle {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation-name: open;
+        animation-duration: 1s;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --net;
+        animation-range: cover calc(2% + var(--at) * 36%) cover calc(5% + var(--at) * 36%);
+      }
+    }
+  }
+
+  /* on a phone the map is taller than the screen, so the track runs just
+     ahead of your thumb, from now back to 2013 */
+  @media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .map-v .lines {
+        animation-name: lay-down;
+        animation-duration: 1s;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: --net;
+        animation-range: cover 12vh cover calc(100% - 88vh);
       }
     }
   }

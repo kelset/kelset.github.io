@@ -27,6 +27,8 @@ export interface Span {
   href?: string;
   /** deduced rather than recorded — see the sabbatical */
   inferred?: boolean;
+  /** a second line sharing the track: the job is on both. Drawn side by side. */
+  with?: Hue;
   /** not a job: a sabbatical, an internship. Drawn dashed. */
   aside?: boolean;
 }
@@ -107,6 +109,8 @@ export const ROLES: Span[] = [
     start: "2025-08",
     end: null,
     hue: "agentic",
+    /* agent tooling and app features, so both lines run from here */
+    with: "mobile",
     href: "/#now",
   },
 ];

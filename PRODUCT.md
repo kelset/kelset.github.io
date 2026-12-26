@@ -10,16 +10,16 @@ People who just met Lorenzo somewhere else and want the fuller picture: hiring m
 
 ## Product Purpose
 
-kelset.dev is Lorenzo Sciandra's landing spot: the place people arrive to learn who he is and to find everything he has made — the writing, the talks, the podcast, the side projects, the socials. Success: a visitor leaves able to say what Lorenzo does (builds the harnesses, tooling and infrastructure that let teams ship faster), what came before (six-plus years as a React Native community maintainer and release lead), what he cares about (open source sustainability, mental health in tech), and how to reach him — and has found at least one thing worth reading or watching. The site itself demonstrates the engineering standards it claims: instant loads, flawless accessibility.
+kelset.dev is Lorenzo Sciandra's landing spot: the place people arrive to learn who he is and to find everything he has made — the writing, the talks, the podcast, the side projects, the socials. Success: a visitor leaves able to say what Lorenzo does (works full stack with coding agents, on product features as well as the harnesses, tooling and infrastructure that let teams ship faster), what came before (six-plus years as a React Native community maintainer and release lead), what he cares about (open source sustainability, mental health in tech), and how to reach him — and has found at least one thing worth reading or watching. The site itself demonstrates the engineering standards it claims: instant loads, flawless accessibility.
 
 **It is not a CV.** An earlier pass mirrored the CV entry for entry (bullets under each job, a skills list, a "record" page) and Lorenzo pulled it back: nobody should be able to generate his CV from his website. The map shows where and when; the detail of what he did at each stop stays in the document he sends to people who ask.
 
 ## Positioning
 
-- **One borrowed sentence.** The CV's summary is the home page's lede, word for word. Nothing else is taken from it.
-- **Infrastructure for shipping.** Harnesses, tooling and infrastructure that let teams ship faster is the present tense; agents are part of that, not the headline.
+- **Its own summary.** The home page's lede started as the CV's summary and is now the site's own sentence (Dec 2026). Nothing is taken from the CV.
+- **Both sides of the work.** The present tense is full stack with coding agents: product features *and* the harnesses, tooling and infrastructure that let teams ship faster. Never only one of the two. Agents are how the work gets done, including several at once; they are not a separate job.
 - **React Native is track record, not identity.** It reads as ecosystem-scale open-source leadership ("community maintainer and release lead"), never as "React Native developer", and never as "core maintainer".
-- **One through-line.** Running an ecosystem's releases and building an org's harnesses are the same skill: the processes and tooling that let many people ship faster and more safely. He builds the track, not the train. The map draws exactly that.
+- **One through-line.** Running an ecosystem's releases and building an org's harnesses are the same skill: the processes and tooling that let many people ship faster and more safely. He builds the track, and drives on it too. The map draws exactly that.
 - **Shopify: public things only.** A two-sentence "Now" and links to what has already been published elsewhere.
 
 ## Brand Personality

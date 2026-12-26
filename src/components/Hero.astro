@@ -16,6 +16,8 @@ import { PROFILE } from "../data/site";
   </div>
 
   <div class="band">
+    {/* one track each, so they can run in one after another */}
+    {["agentic", "mobile", "oss", "speaking", "mind"].map((l) => <i class={`ln-${l}`} />)}
     <div class="wrap rail">
       <div class="hub"><Boop look="disc" caption="float" /></div>
     </div>
@@ -55,24 +57,53 @@ import { PROFILE } from "../data/site";
 
   /* five tracks, edge to edge. Yellow gets its day-time casing. */
   .band {
-    block-size: 82px;
+    --t-w: 10px;
+    --t-gap: 8px;
+    position: relative;
+    block-size: calc(5 * var(--t-w) + 4 * var(--t-gap));
     /* the doodle overhangs the band by 41px each way, and its caption sits
        under that */
     margin-block: clamp(46px, 5vw, 62px) 78px;
-    background: linear-gradient(
-      to bottom,
-      var(--l-agentic) 0 10px,
-      transparent 10px 18px,
-      var(--l-mobile) 18px 28px,
-      transparent 28px 36px,
-      var(--l-oss) 36px 46px,
-      transparent 46px 52.5px,
-      var(--case-speaking) 52.5px 54px,
-      var(--l-speaking) 54px 64px,
-      var(--case-speaking) 64px 65.5px,
-      transparent 65.5px 72px,
-      var(--l-mind) 72px 82px
-    );
+  }
+
+  .band i {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: calc(var(--i) * (var(--t-w) + var(--t-gap)));
+    block-size: var(--t-w);
+    background: var(--l);
+    transform-origin: 0 50%;
+  }
+
+  .band i:nth-of-type(1) {
+    --i: 0;
+  }
+  .band i:nth-of-type(2) {
+    --i: 1;
+  }
+  .band i:nth-of-type(3) {
+    --i: 2;
+  }
+  .band i:nth-of-type(4) {
+    --i: 3;
+    box-shadow: 0 0 0 1.5px var(--case-speaking);
+  }
+  .band i:nth-of-type(5) {
+    --i: 4;
+  }
+
+  /* the five lines run in from the left, once, and the doodle is where they
+     were going */
+  @media (prefers-reduced-motion: no-preference) {
+    .band i {
+      animation: run-in 760ms var(--ease) calc(var(--i) * 55ms) both;
+    }
+  }
+
+  @keyframes run-in {
+    from {
+      transform: scaleX(0);
+    }
   }
 
   .rail {
@@ -136,22 +167,9 @@ import { PROFILE } from "../data/site";
     }
 
     .band {
-      block-size: 62px;
+      --t-w: 8px;
+      --t-gap: 5.5px;
       margin-block: 40px 54px;
-      background: linear-gradient(
-        to bottom,
-        var(--l-agentic) 0 8px,
-        transparent 8px 13.5px,
-        var(--l-mobile) 13.5px 21.5px,
-        transparent 21.5px 27px,
-        var(--l-oss) 27px 35px,
-        transparent 35px 39px,
-        var(--case-speaking) 39px 40.5px,
-        var(--l-speaking) 40.5px 48.5px,
-        var(--case-speaking) 48.5px 50px,
-        transparent 50px 54px,
-        var(--l-mind) 54px 62px
-      );
     }
 
     .lede {

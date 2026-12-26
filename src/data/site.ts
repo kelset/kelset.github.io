@@ -5,23 +5,24 @@ export const SITE = {
   name: "Lorenzo Sciandra",
   handle: "kelset",
   description:
-    "Lorenzo Sciandra's personal website. Staff engineer at Shopify who builds the harnesses, tooling and infrastructure that let teams ship faster. Previously a React Native community maintainer and release lead.",
+    "Lorenzo Sciandra's personal website. Staff engineer at Shopify, working full stack with coding agents: product features, and the harnesses and tooling that let teams ship faster. Previously a React Native community maintainer and release lead.",
   headline:
-    "Staff engineer at Shopify • harnesses, tooling and infrastructure that let teams ship faster • previously React Native community maintainer and release lead • speaker • mental health advocate",
-  bio: "Lorenzo Sciandra is a staff engineer on Shopify's Shop app who builds the harnesses, tooling and infrastructure that let teams ship faster. He was a React Native community maintainer for more than six years, including running its releases, and previously worked at Microsoft and the Sovereign Tech Agency. He speaks and writes about engineering, open source and mental health in tech.",
+    "Staff engineer at Shopify • full stack with coding agents: product features, harnesses, tooling and infrastructure • previously React Native community maintainer and release lead • speaker • mental health advocate",
+  bio: "Lorenzo Sciandra is a staff engineer on Shopify's Shop app who works full stack with coding agents, on product features and the tooling that lets teams ship faster. He was a React Native community maintainer for more than six years, including running its releases, and previously worked at Microsoft and the Sovereign Tech Agency. He speaks and writes about engineering, open source and mental health in tech.",
   email: "notkelset@kelset.dev",
   repo: "https://github.com/kelset/kelset.github.io",
 } as const;
 
-/* The identity block. `summary` is the one sentence borrowed from the CV, word
-   for word; it is the home page's lede. That sentence is the only thing the
-   site takes from the CV — see "landing spot, not a CV" in AGENTS.md. */
+/* The identity block. `summary` is the home page's lede. It says both halves of
+   the job — product features and the tooling behind them — because that is the
+   point Lorenzo wants made (Dec 2026). It started as the CV's summary and is now
+   the site's own; see "landing spot, not a CV" in AGENTS.md. */
 export const PROFILE = {
   summary:
-    "Staff engineer who builds the harnesses, tooling and infrastructure that let teams ship faster. Previously a React Native community maintainer for 6+ years, including running its releases.",
+    "Staff engineer working full stack with coding agents, on product features and the tooling that lets teams ship faster. Previously a React Native community maintainer and release lead.",
   /* the shorter one, for the article author card */
   shortBio:
-    "Staff engineer at Shopify, building the harnesses and tooling that let teams ship faster. Previously a React Native community maintainer. Writes about engineering, open source and mental health in tech.",
+    "Staff engineer at Shopify, working full stack with coding agents: product features, and the harnesses behind them. Previously a React Native community maintainer. Writes about engineering, open source and mental health in tech.",
   location: "London, UK",
   role: "Staff engineer",
   employer: "Shopify",
@@ -37,7 +38,7 @@ export const NOW = {
   since: "Aug 2025",
   lines: ["agentic", "mobile"],
   blurb:
-    "I work on the Shop app. Most recently I built the agent harnesses behind its migration to native Swift and Kotlin, and co-led the launch.",
+    "I work on the Shop app with coding agents, on both its features and the tooling behind it. I built the agent harnesses for its migration to native Swift and Kotlin and co-led the launch, then helped bring it to iPhone Duo and iPad.",
   links: [
     {
       label: "The Shop app migration",

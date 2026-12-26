@@ -40,6 +40,7 @@ const counts: Partial<Record<NavId, number>> = {
                 <span class="full">{item.label}</span>
                 <span class="short">{item.short}</span>
                 {counts[item.id] !== undefined && <span class="n">{counts[item.id]}</span>}
+                <span class="stop-mark" />
               </a>
             </li>
           ))
@@ -160,8 +161,7 @@ const counts: Partial<Record<NavId, number>> = {
     inset-inline-end: 50%;
   }
 
-  .nav a::after {
-    content: "";
+  .stop-mark {
     position: absolute;
     inset-inline-start: calc(50% - 6.5px);
     inset-block-end: 10px;
@@ -176,13 +176,15 @@ const counts: Partial<Record<NavId, number>> = {
       transform 180ms var(--ease);
   }
 
-  .nav a:hover::after {
+  .nav a:hover .stop-mark {
     border-color: var(--sign-ink);
     transform: scale(1.15);
   }
 
-  /* you are here: an interchange, filled */
-  .nav a[aria-current="page"]::after {
+  /* you are here: an interchange, filled. It has a name of its own, so between
+     two pages it runs along the line to the next stop. */
+  .nav a[aria-current="page"] .stop-mark {
+    view-transition-name: here;
     background: var(--sign-ink);
     border-color: var(--sign-ink);
     box-shadow:
@@ -254,7 +256,7 @@ const counts: Partial<Record<NavId, number>> = {
       inset-block-end: 13px;
     }
 
-    .nav a::after {
+    .stop-mark {
       inset-block-end: 8px;
     }
 
