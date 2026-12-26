@@ -83,4 +83,4 @@ Stay healthy and code on 🫂
 
 ### BONUS: Extra Content
 
-If you're keen on diving deeper into mental health, especially from the perspective of software engineers, I've got just the thing. I host a YouTube series where we explore the mental health challenges faced by developers and the strategies they use to navigate them. Check out the released episodes [right here](https://www.youtube.com/watch?v=zBkHoK235CI&list=PLiD6R_aXkpLiMfS2YrhSgtSj09JJCaP2y).
+If you're keen on diving deeper into mental health, especially from the perspective of software engineers, I've got just the thing. I host a YouTube series where we explore the mental health challenges faced by developers and the strategies they use to navigate them. Check out [the released episodes](https://www.youtube.com/watch?v=zBkHoK235CI&list=PLiD6R_aXkpLiMfS2YrhSgtSj09JJCaP2y).

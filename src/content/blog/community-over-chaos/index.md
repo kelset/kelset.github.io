@@ -20,7 +20,7 @@ I think the best way to discuss this is to start with how I've been using social
 
 The second "weird" thing is that I don't have the apps on my phone; I only use them via web apps. I can't tolerate having the apps installed and only do so when absolutely necessary, like when attending a conference.
 
-I usually create content for these platforms by drafting them via [Typefully](https://typefully.com/), which is a product I like a lot (though it doesn't have Bluesky integration... [yet](https://typefully.canny.io/feature-requests/p/publish-to-bluesky)). I then manually copy-paste and tweak the content for each platform. _(Aside from Reddit—I barely use that one, but sometimes it's useful for posting links to specific subreddits.)_
+I usually create content for these platforms by drafting them via [Typefully](https://typefully.com/), which is a product I like a lot (though it doesn't have Bluesky integration... [yet](https://typefully.com/changelog/publish-and-schedule-on-bluesky-104)). I then manually copy-paste and tweak the content for each platform. _(Aside from Reddit—I barely use that one, but sometimes it's useful for posting links to specific subreddits.)_
 
 A side note about [debug:mind](https://debug-mind.com/), my podcast about mental health in tech: it has accounts on Threads, Twitter, Instagram, TikTok, and YouTube (in addition to being on podcast platforms).
 
