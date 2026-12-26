@@ -3,7 +3,7 @@
   publish = "dist"
 
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "26"
 
 # Everything Astro writes to /_astro/ (fonts, images, any bundled script) has a
 # content hash in its name, so a changed file is a new URL and the old one can
