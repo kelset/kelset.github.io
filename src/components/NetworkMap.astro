@@ -625,7 +625,7 @@ const vthreads = THREADS.filter((t) => LAYOUT[t.id]).map((t) => {
 <style>
   .net {
     --map-bg: var(--surface);
-    --zone: color-mix(in oklab, var(--ink) 4.5%, transparent);
+    --zone: light-dark(var(--bg), color-mix(in oklab, var(--ink) 4.5%, transparent));
     border: 2px solid var(--ink);
     border-radius: var(--r);
     overflow: clip;

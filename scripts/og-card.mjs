@@ -40,9 +40,9 @@ const html = `<!doctype html>
     src: url(data:font/woff2;base64,${b64("src/assets/fonts/archivo-subset.woff2")}) format("woff2-variations");
   }
   :root {
-    --bg: oklch(98.5% 0.004 95);
-    --ink: oklch(19% 0.02 265);
-    --ink-muted: oklch(47% 0.02 265);
+    --bg: oklch(95.3% 0.018 255);
+    --ink: oklch(25% 0.085 268);
+    --ink-muted: oklch(46% 0.045 264);
   }
   * { box-sizing: border-box; margin: 0; }
   html, body { width: 1200px; height: 630px; }
@@ -81,17 +81,17 @@ const html = `<!doctype html>
     block-size: 123px;
     background: linear-gradient(
       to bottom,
-      oklch(58% 0.22 31) 0 15px,
+      oklch(58% 0.222 30) 0 15px,
       transparent 15px 27px,
-      oklch(52% 0.175 256) 27px 42px,
+      oklch(54% 0.2 260) 27px 42px,
       transparent 42px 54px,
-      oklch(53% 0.135 152) 54px 69px,
+      oklch(53% 0.14 152) 54px 69px,
       transparent 69px 79px,
       var(--ink) 79px 81px,
-      oklch(84% 0.168 90) 81px 96px,
+      oklch(86% 0.172 91) 81px 96px,
       var(--ink) 96px 98px,
       transparent 98px 108px,
-      oklch(54% 0.2 305) 108px 123px
+      oklch(55% 0.23 300) 108px 123px
     );
   }
   .hub {

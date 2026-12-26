@@ -38,7 +38,11 @@ Two: day and night, following `prefers-color-scheme` with a manual toggle in the
 
 Every token is declared once with `light-dark()`; `color-scheme` picks the half. Guest themes are gone on purpose: the palette *is* the lines, and a borrowed editor palette has no way to stay true to them.
 
-Neutrals are blue-black, not grey: `--bg`, `--surface`, `--surface-2`, `--rule`, `--rule-strong`, and three inks (`--ink`, `--ink-soft`, `--ink-muted`). **`--ink-muted` is the contrast floor.** Sign bands (header, footer, the map's title strip) use `--sign-*`: ink in the day, a lifted surface at night, because a white slab on a dark page glares.
+**One blue, two times of day.** Every neutral sits at hue 255–268. Day is pale blue paper with navy ink; night is blue-black. In both, `--surface` is lighter than `--bg`, so the map is the brightest sheet on the page. No cream, no grey, no black in the day: that was the first version, and it read as a different, duller site.
+
+The neutrals: `--bg`, `--surface`, `--surface-2`, `--rule`, `--rule-strong`, and three inks (`--ink`, `--ink-soft`, `--ink-muted`). **`--ink-muted` is the contrast floor.** Sign bands (header, footer, the map's title strip) use `--sign-*`: navy in the day, a lifted surface at night, because a white slab on a dark page glares.
+
+A line drawn on a sign takes the colours made for that ground, through `color-scheme` on the element: the footer tracks are always the bright set, and the plaque's lines are the opposite theme's, because the plaque is.
 
 ## Typography
 

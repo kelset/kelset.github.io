@@ -9,43 +9,45 @@
 :root {
   color-scheme: light dark;
 
-  /* paper and ink. One neutral ramp per theme, blue-black rather than grey. */
-  --bg: light-dark(oklch(98.5% 0.004 95), oklch(17% 0.022 265));
-  --surface: light-dark(oklch(96% 0.006 95), oklch(21% 0.025 265));
-  --surface-2: light-dark(oklch(93% 0.008 95), oklch(25% 0.028 265));
-  --rule: light-dark(oklch(88% 0.008 95), oklch(31% 0.03 265));
-  --rule-strong: light-dark(oklch(74% 0.012 265), oklch(46% 0.03 265));
+  /* paper and ink. Both themes are the same blue (hue 255-268): pale paper with
+     navy ink by day, blue-black by night. In both, --surface is lighter than
+     --bg, so the map is the brightest sheet on the page. */
+  --bg: light-dark(oklch(95.3% 0.018 255), oklch(17% 0.022 265));
+  --surface: light-dark(oklch(99.4% 0.003 255), oklch(21% 0.025 265));
+  --surface-2: light-dark(oklch(91% 0.027 257), oklch(25% 0.028 265));
+  --rule: light-dark(oklch(86% 0.028 258), oklch(31% 0.03 265));
+  --rule-strong: light-dark(oklch(68% 0.045 262), oklch(46% 0.03 265));
 
   /* --ink-muted is the contrast floor: nothing that carries meaning sits
      lighter than this, on --bg or on --surface. */
-  --ink: light-dark(oklch(19% 0.02 265), oklch(96% 0.006 95));
-  --ink-soft: light-dark(oklch(40% 0.02 265), oklch(80% 0.015 265));
-  --ink-muted: light-dark(oklch(47% 0.02 265), oklch(70% 0.02 265));
+  --ink: light-dark(oklch(25% 0.085 268), oklch(96% 0.006 95));
+  --ink-soft: light-dark(oklch(39% 0.055 266), oklch(80% 0.015 265));
+  --ink-muted: light-dark(oklch(46% 0.045 264), oklch(70% 0.02 265));
 
-  /* sign bands — the header, the footer, the map's title strip. Ink in the
+  /* sign bands — the header, the footer, the map's title strip. Navy in the
      day; a lifted surface at night, because a white slab on a dark page
      glares. */
-  --sign-bg: light-dark(oklch(19% 0.02 265), oklch(24% 0.03 265));
+  --sign-bg: light-dark(oklch(25% 0.085 268), oklch(24% 0.03 265));
   --sign-ink: oklch(97% 0.004 95);
   --sign-soft: oklch(80% 0.012 265);
-  --sign-rule: light-dark(oklch(34% 0.025 265), oklch(36% 0.03 265));
+  --sign-rule: light-dark(oklch(41% 0.075 268), oklch(36% 0.03 265));
 
   /* the five lines. --l-* is the line itself: a stroke, a bullet, a slab.
      --t-* is the same line when it has to be text on the page (4.5:1 on both
      --bg and --surface). --on-* is what sits on top of --l-*.
      All sRGB-safe; measured, not guessed. */
-  --l-mobile: light-dark(oklch(52% 0.175 256), oklch(70% 0.15 250));
-  --l-oss: light-dark(oklch(53% 0.135 152), oklch(76% 0.18 150));
-  --l-speaking: light-dark(oklch(84% 0.168 90), oklch(87% 0.17 92));
-  --l-mind: light-dark(oklch(54% 0.2 305), oklch(72% 0.16 305));
-  --l-agentic: light-dark(oklch(58% 0.22 31), oklch(70% 0.19 33));
+  --l-mobile: light-dark(oklch(54% 0.2 260), oklch(70% 0.15 250));
+  --l-oss: light-dark(oklch(53% 0.14 152), oklch(76% 0.18 150));
+  --l-speaking: light-dark(oklch(86% 0.172 91), oklch(87% 0.17 92));
+  --l-mind: light-dark(oklch(55% 0.23 300), oklch(72% 0.16 305));
+  --l-agentic: light-dark(oklch(58% 0.222 30), oklch(70% 0.19 33));
   --l-neutral: var(--ink-muted);
 
-  --t-mobile: light-dark(oklch(47% 0.16 256), oklch(77% 0.12 250));
-  --t-oss: light-dark(oklch(44% 0.115 152), oklch(80% 0.16 150));
-  --t-speaking: light-dark(oklch(47% 0.097 80), oklch(87% 0.17 92));
-  --t-mind: light-dark(oklch(47% 0.2 305), oklch(79% 0.12 305));
-  --t-agentic: light-dark(oklch(50% 0.19 31), oklch(76% 0.14 35));
+  --t-mobile: light-dark(oklch(47% 0.18 261), oklch(77% 0.12 250));
+  --t-oss: light-dark(oklch(43% 0.112 152), oklch(80% 0.16 150));
+  --t-speaking: light-dark(oklch(45% 0.092 80), oklch(87% 0.17 92));
+  --t-mind: light-dark(oklch(47% 0.21 300), oklch(79% 0.12 305));
+  --t-agentic: light-dark(oklch(49% 0.19 31), oklch(76% 0.14 35));
   --t-neutral: var(--ink-soft);
 
   --on-dark: oklch(19% 0.02 265);

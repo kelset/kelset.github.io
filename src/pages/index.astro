@@ -192,6 +192,22 @@ const websiteSchema = {
     gap: 6px;
   }
 
+  /* the sign is the other theme's paper, so its lines take the other theme's
+     colours: bright on navy by day, deep on paper by night */
+  .plaque .lines {
+    color-scheme: dark;
+  }
+
+  :global(:root[data-theme="dark"]) .plaque .lines {
+    color-scheme: light;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .plaque .lines {
+      color-scheme: light;
+    }
+  }
+
   .plaque .lines li {
     display: flex;
     align-items: center;
