@@ -1,9 +1,5 @@
 # Product
 
-## Register
-
-brand
-
 ## Users
 
 People who just met Lorenzo somewhere else and want the fuller picture: hiring managers and collaborators doing diligence, engineers who knew him as a React Native maintainer, conference attendees and organizers who saw a talk, podcast listeners arriving from debug:mind. Mostly one short visit on a phone (from a talk bio, a CV link or a social profile), plus a smaller group of long-form readers who come back for the blog. The job to be done: "make a decade of shipping legible in ninety seconds, and give me a reason to stay for an article."
